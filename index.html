@@ -3,98 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18122c">
-  <meta name="description" content="Личная страница Олега. Сайты, небольшие программы и папка с гифками.">
-  <title>Republic78 — личный рабочий стол</title>
+  <meta name="theme-color" content="#c0c0c0">
+  <title>Republic78</title>
   <link rel="stylesheet" href="style.css">
   <script src="desktop.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▦</span> REPUBLIC78</a>
-    <span>Личный рабочий стол</span>
-  </header>
-
-  <main class="desktop">
-    <nav class="shortcuts" aria-label="Ярлыки рабочего стола">
-      <a data-open="about" href="#about"><span aria-hidden="true">▤</span>Обо мне</a>
-      <a data-open="gifs" href="#gifs"><span aria-hidden="true">▧</span>Гифки</a>
-      <a data-open="videos" href="#videos"><span aria-hidden="true">▶</span>Видео</a>
-    </nav>
-
-    <div class="workspace">
-      <section id="about" class="window primary" aria-labelledby="about-title">
-        <header class="titlebar">
-          <h1 id="about-title"><span aria-hidden="true">▤</span> Обо мне.txt</h1>
-          <div class="window-actions"><button data-minimize aria-label="Свернуть окно">−</button><button data-expand aria-label="Развернуть или восстановить окно" aria-pressed="false">□</button><button data-close aria-label="Закрыть окно">×</button></div>
-        </header>
-        <div class="paper">
-          <p class="prompt">R:\PROFILE&gt; <span>open about.txt</span></p>
-          <h2>Привет,<br>я Олег<span>.</span></h2>
-          <p>Делаю сайты и пишу небольшие программы для задач, которые хочется упростить. Например, собрал Fescinans — приложение, где заметки и идеи можно связать на одной карте.</p>
-          <p>А здесь собрал гифки и видео, которые хотелось сохранить. Их можно открыть прямо с рабочего стола.</p>
-          <div class="file-links"><a data-open="gifs" href="#gifs"><span aria-hidden="true">▧</span> Гифки</a><a data-open="videos" href="#videos"><span aria-hidden="true">▶</span> Видео</a></div>
-        </div>
-      </section>
-
-      <section id="gifs" class="window primary" aria-labelledby="gifs-title">
-        <header class="titlebar">
-          <h2 id="gifs-title"><span aria-hidden="true">▧</span> Гифки</h2>
-          <div class="window-actions"><button data-minimize aria-label="Свернуть окно">−</button><button data-expand aria-label="Развернуть или восстановить окно" aria-pressed="false">□</button><button data-close aria-label="Закрыть окно">×</button></div>
-        </header>
-        <div class="window-body">
-          <p class="address">R:\GIFS <span>6 файлов</span></p>
-          <div class="gallery">
-            <a href="media/ascii.gif" data-gif><img src="media/ascii.webp" alt="" loading="lazy">ASCII</a>
-            <a href="media/silhouette.gif" data-gif><img src="media/silhouette.webp" alt="" loading="lazy">Силуэт</a>
-            <a href="media/rainbow.gif" data-gif><img src="media/rainbow.webp" alt="" loading="lazy">Радуга</a>
-            <a href="media/night.gif" data-gif><img src="media/night.webp" alt="" loading="lazy">Ночной двор</a>
-            <a href="media/headphones.gif" data-gif><img src="media/headphones.webp" alt="" loading="lazy">В наушниках</a>
-            <a href="media/magenta.gif" data-gif><img src="media/magenta.webp" alt="" loading="lazy">Маджента</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="videos" class="window primary" aria-labelledby="videos-title">
-        <header class="titlebar">
-          <h2 id="videos-title"><span aria-hidden="true">▶</span> Видео</h2>
-          <div class="window-actions"><button data-minimize aria-label="Свернуть окно">−</button><button data-expand aria-label="Развернуть или восстановить окно" aria-pressed="false">□</button><button data-close aria-label="Закрыть окно">×</button></div>
-        </header>
-        <div class="window-body">
-          <p class="address">R:\VIDEOS <span>8 файлов</span></p>
-          <video controls playsinline preload="none" aria-label="Проигрыватель видео" poster="media/night.webp"></video>
-          <p class="player-status" aria-live="polite">Выбери ролик из списка</p>
-          <div class="playlist" aria-label="Список роликов">
-            <a href="media/clip-01.mp4">01.mp4</a><a href="media/clip-02.mp4">02.mp4</a>
-            <a href="media/clip-03.mp4">03.mp4</a><a href="media/clip-04.mp4">04.mp4</a>
-            <a href="media/clip-05.mp4">05.mp4</a><a href="media/clip-06.mp4">06.mp4</a>
-            <a href="media/clip-07.mp4">07.mp4</a><a href="media/clip-08.mp4">08.mp4</a>
-          </div>
-        </div>
-      </section>
+  <main class="folder" aria-label="Медиа">
+    <picture class="tile">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/ascii.webp">
+      <img src="media/ascii.gif" alt="ASCII-анимация">
+    </picture>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-01.webp" src="media/clip-01.mp4" aria-label="Видео 1"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 1" hidden></button>
     </div>
-
-    <aside class="window companion" aria-label="Просмотр изображения">
-      <header class="titlebar"><h2><span aria-hidden="true">▧</span> Ночной двор.gif</h2></header>
-      <a class="companion-link" data-gif href="media/night.gif" aria-label="Открыть гифку «Ночной двор»"><img src="media/night.webp" alt="Ночной двор с фиолетовой подсветкой"></a>
-      <p class="companion-status">Просмотр изображения</p>
-    </aside>
+    <picture class="tile">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/silhouette.webp">
+      <img src="media/silhouette.gif" alt="Чёрно-белый силуэт">
+    </picture>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-02.webp" src="media/clip-02.mp4" aria-label="Видео 2"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 2" hidden></button>
+    </div>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-03.webp" src="media/clip-03.mp4" aria-label="Видео 3"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 3" hidden></button>
+    </div>
+    <picture class="tile">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/rainbow.webp">
+      <img src="media/rainbow.gif" alt="Персонаж на фоне радуги">
+    </picture>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-04.webp" src="media/clip-04.mp4" aria-label="Видео 4"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 4" hidden></button>
+    </div>
+    <picture class="tile">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/night.webp">
+      <img src="media/night.gif" alt="Ночной двор">
+    </picture>
+    <picture class="tile">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/headphones.webp">
+      <img src="media/headphones.gif" alt="Персонаж в наушниках">
+    </picture>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-05.webp" src="media/clip-05.mp4" aria-label="Видео 5"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 5" hidden></button>
+    </div>
+    <picture class="tile">
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/magenta.webp">
+      <img src="media/magenta.gif" alt="Портрет на ярко-розовом фоне">
+    </picture>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-06.webp" src="media/clip-06.mp4" aria-label="Видео 6"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 6" hidden></button>
+    </div>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-07.webp" src="media/clip-07.mp4" aria-label="Видео 7"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 7" hidden></button>
+    </div>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-08.webp" src="media/clip-08.mp4" aria-label="Видео 8"></video>
+      <button class="play" type="button" aria-label="Воспроизвести видео 8" hidden></button>
+    </div>
   </main>
-
-  <footer class="taskbar">
-    <details class="start">
-      <summary><span aria-hidden="true">▦</span> Меню</summary>
-      <nav aria-label="Меню рабочего стола"><a data-open="about" href="#about">Обо мне</a><a data-open="gifs" href="#gifs">Гифки</a><a data-open="videos" href="#videos">Видео</a></nav>
-    </details>
-    <nav class="tasks" aria-label="Панель окон">
-      <a data-open="about" href="#about">Обо мне</a><a data-open="gifs" href="#gifs">Гифки</a><a data-open="videos" href="#videos">Видео</a>
-    </nav>
-    <time class="clock" aria-label="Местное время"></time>
-  </footer>
-
-  <dialog class="window viewer" aria-labelledby="viewer-title">
-    <header class="titlebar"><h2 id="viewer-title">Просмотр</h2><form method="dialog"><button aria-label="Закрыть просмотр">×</button></form></header>
-    <img alt="">
-  </dialog>
 </body>
 </html>
