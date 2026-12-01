@@ -3,56 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#122521">
-  <meta name="description" content="Сайт Republic78 готовится к запуску.">
-  <title>Republic78 — сайт готовится к запуску</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, sans-serif;
-      background: #122521;
-      color: #f3f5e9;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      align-items: center;
-    }
-    main {
-      width: min(56rem, calc(100% - 3rem));
-      margin-inline: auto;
-      padding-block: 4rem;
-      animation: enter 500ms ease-out both;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.5rem, 11vw, 8rem);
-      line-height: 1;
-      letter-spacing: -.075em;
-    }
-    h1 span { color: #d3ef84; }
-    p {
-      margin: 1.5rem 0 0;
-      padding-block-start: 1.25rem;
-      border-top: 1px solid #6b8477;
-      color: #c4d2c8;
-      font-size: clamp(1rem, 2.4vw, 1.375rem);
-    }
-    @keyframes enter {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      main { animation: none; }
-    }
-  </style>
+  <meta name="theme-color" content="#18122c">
+  <meta name="description" content="Личная страница Олега. Сайты, небольшие программы и папка с гифками.">
+  <title>Republic78 — личный рабочий стол</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="desktop.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Republic<span>78</span></h1>
-    <p>Сайт готовится к запуску.</p>
+  <header class="masthead">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▦</span> REPUBLIC78</a>
+    <span>Личный рабочий стол</span>
+  </header>
+
+  <main class="desktop">
+    <nav class="shortcuts" aria-label="Ярлыки рабочего стола">
+      <a data-open="about" href="#about"><span aria-hidden="true">▤</span>Обо мне</a>
+      <a data-open="gifs" href="#gifs"><span aria-hidden="true">▧</span>Гифки</a>
+      <a data-open="videos" href="#videos"><span aria-hidden="true">▶</span>Видео</a>
+    </nav>
+
+    <div class="workspace">
+      <section id="about" class="window primary" aria-labelledby="about-title">
+        <header class="titlebar">
+          <h1 id="about-title"><span aria-hidden="true">▤</span> Обо мне.txt</h1>
+          <div class="window-actions"><button data-minimize aria-label="Свернуть окно">−</button><button data-expand aria-label="Развернуть или восстановить окно" aria-pressed="false">□</button><button data-close aria-label="Закрыть окно">×</button></div>
+        </header>
+        <div class="paper">
+          <p class="prompt">R:\PROFILE&gt; <span>open about.txt</span></p>
+          <h2>Привет,<br>я Олег<span>.</span></h2>
+          <p>Делаю сайты и пишу небольшие программы для задач, которые хочется упростить. Например, собрал Fescinans — приложение, где заметки и идеи можно связать на одной карте.</p>
+          <p>А здесь собрал гифки и видео, которые хотелось сохранить. Их можно открыть прямо с рабочего стола.</p>
+          <div class="file-links"><a data-open="gifs" href="#gifs"><span aria-hidden="true">▧</span> Гифки</a><a data-open="videos" href="#videos"><span aria-hidden="true">▶</span> Видео</a></div>
+        </div>
+      </section>
+
+      <section id="gifs" class="window primary" aria-labelledby="gifs-title">
+        <header class="titlebar">
+          <h2 id="gifs-title"><span aria-hidden="true">▧</span> Гифки</h2>
+          <div class="window-actions"><button data-minimize aria-label="Свернуть окно">−</button><button data-expand aria-label="Развернуть или восстановить окно" aria-pressed="false">□</button><button data-close aria-label="Закрыть окно">×</button></div>
+        </header>
+        <div class="window-body">
+          <p class="address">R:\GIFS <span>6 файлов</span></p>
+          <div class="gallery">
+            <a href="media/ascii.gif" data-gif><img src="media/ascii.webp" alt="" loading="lazy">ASCII</a>
+            <a href="media/silhouette.gif" data-gif><img src="media/silhouette.webp" alt="" loading="lazy">Силуэт</a>
+            <a href="media/rainbow.gif" data-gif><img src="media/rainbow.webp" alt="" loading="lazy">Радуга</a>
+            <a href="media/night.gif" data-gif><img src="media/night.webp" alt="" loading="lazy">Ночной двор</a>
+            <a href="media/headphones.gif" data-gif><img src="media/headphones.webp" alt="" loading="lazy">В наушниках</a>
+            <a href="media/magenta.gif" data-gif><img src="media/magenta.webp" alt="" loading="lazy">Маджента</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="videos" class="window primary" aria-labelledby="videos-title">
+        <header class="titlebar">
+          <h2 id="videos-title"><span aria-hidden="true">▶</span> Видео</h2>
+          <div class="window-actions"><button data-minimize aria-label="Свернуть окно">−</button><button data-expand aria-label="Развернуть или восстановить окно" aria-pressed="false">□</button><button data-close aria-label="Закрыть окно">×</button></div>
+        </header>
+        <div class="window-body">
+          <p class="address">R:\VIDEOS <span>8 файлов</span></p>
+          <video controls playsinline preload="none" aria-label="Проигрыватель видео" poster="media/night.webp"></video>
+          <p class="player-status" aria-live="polite">Выбери ролик из списка</p>
+          <div class="playlist" aria-label="Список роликов">
+            <a href="media/clip-01.mp4">01.mp4</a><a href="media/clip-02.mp4">02.mp4</a>
+            <a href="media/clip-03.mp4">03.mp4</a><a href="media/clip-04.mp4">04.mp4</a>
+            <a href="media/clip-05.mp4">05.mp4</a><a href="media/clip-06.mp4">06.mp4</a>
+            <a href="media/clip-07.mp4">07.mp4</a><a href="media/clip-08.mp4">08.mp4</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="window companion" aria-label="Просмотр изображения">
+      <header class="titlebar"><h2><span aria-hidden="true">▧</span> Ночной двор.gif</h2></header>
+      <a class="companion-link" data-gif href="media/night.gif" aria-label="Открыть гифку «Ночной двор»"><img src="media/night.webp" alt="Ночной двор с фиолетовой подсветкой"></a>
+      <p class="companion-status">Просмотр изображения</p>
+    </aside>
   </main>
+
+  <footer class="taskbar">
+    <details class="start">
+      <summary><span aria-hidden="true">▦</span> Меню</summary>
+      <nav aria-label="Меню рабочего стола"><a data-open="about" href="#about">Обо мне</a><a data-open="gifs" href="#gifs">Гифки</a><a data-open="videos" href="#videos">Видео</a></nav>
+    </details>
+    <nav class="tasks" aria-label="Панель окон">
+      <a data-open="about" href="#about">Обо мне</a><a data-open="gifs" href="#gifs">Гифки</a><a data-open="videos" href="#videos">Видео</a>
+    </nav>
+    <time class="clock" aria-label="Местное время"></time>
+  </footer>
+
+  <dialog class="window viewer" aria-labelledby="viewer-title">
+    <header class="titlebar"><h2 id="viewer-title">Просмотр</h2><form method="dialog"><button aria-label="Закрыть просмотр">×</button></form></header>
+    <img alt="">
+  </dialog>
 </body>
 </html>
