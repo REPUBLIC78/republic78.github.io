@@ -1,5 +1,14 @@
+@font-face {
+  font-family: "Determination Sans Rus";
+  src: url("fonts/main.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
+  font-family: "Determination Sans Rus", system-ui, sans-serif;
   background: #582e7e;
   --folder: #f7f7f7;
   --panel: #fff;
@@ -126,7 +135,8 @@ body {
   border: 1px solid #7e7e7e;
   background: var(--panel);
   color: var(--text);
-  font: .9375rem / 1.45 system-ui, sans-serif;
+  font-size: .9375rem;
+  line-height: 1.45;
 }
 
 .profile-basics {
@@ -155,7 +165,8 @@ body {
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--text);
-  font: .85rem / 1.25 system-ui, sans-serif;
+  font-size: .85rem;
+  line-height: 1.25;
 }
 
 .social-links {
@@ -209,7 +220,8 @@ body {
   gap: .3rem;
   margin-top: .5rem;
   color: var(--text);
-  font: .85rem / 1.25 system-ui, sans-serif;
+  font-size: .85rem;
+  line-height: 1.25;
 }
 
 .webring .social-link { background: var(--panel); }
