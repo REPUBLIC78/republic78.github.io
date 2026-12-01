@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c0c0c0">
   <title>OnWine</title>
-  <link rel="stylesheet" href="style.css?v=profile">
+  <link rel="stylesheet" href="style.css?v=token-activity">
   <script src="desktop.js?v=nicknames" defer></script>
+  <script src="activity.js" defer></script>
 </head>
 <body>
   <main class="folder" aria-label="Media">
@@ -26,41 +27,19 @@
         </dl>
         <p class="profile-note">F41.2 for a year.</p>
       </div>
-      <figure class="activity">
-        <figcaption>
-          <strong>Codex activity</strong>
-          <small>Nov 4–Dec 1, 2026 · Local sessions</small>
+      <figure class="activity" aria-labelledby="token-title">
+        <figcaption class="activity-header">
+          <strong id="token-title">Token activity</strong>
+          <div class="activity-modes" role="group" aria-label="Token activity view">
+            <button type="button" data-mode="daily" aria-pressed="true">By day</button>
+            <button type="button" data-mode="weekly" aria-pressed="false">By week</button>
+            <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+          </div>
         </figcaption>
-        <ol class="activity-grid" aria-label="Codex sessions per day" role="list">
-          <li data-level="0" title="Nov 4: 0 sessions"><span class="sr-only">Nov 4: 0 sessions</span></li>
-          <li data-level="0" title="Nov 5: 0 sessions"><span class="sr-only">Nov 5: 0 sessions</span></li>
-          <li data-level="0" title="Nov 6: 0 sessions"><span class="sr-only">Nov 6: 0 sessions</span></li>
-          <li data-level="0" title="Nov 7: 0 sessions"><span class="sr-only">Nov 7: 0 sessions</span></li>
-          <li data-level="0" title="Nov 8: 0 sessions"><span class="sr-only">Nov 8: 0 sessions</span></li>
-          <li data-level="0" title="Nov 9: 0 sessions"><span class="sr-only">Nov 9: 0 sessions</span></li>
-          <li data-level="0" title="Nov 10: 0 sessions"><span class="sr-only">Nov 10: 0 sessions</span></li>
-          <li data-level="0" title="Nov 11: 0 sessions"><span class="sr-only">Nov 11: 0 sessions</span></li>
-          <li data-level="0" title="Nov 12: 0 sessions"><span class="sr-only">Nov 12: 0 sessions</span></li>
-          <li data-level="0" title="Nov 13: 0 sessions"><span class="sr-only">Nov 13: 0 sessions</span></li>
-          <li data-level="0" title="Nov 14: 0 sessions"><span class="sr-only">Nov 14: 0 sessions</span></li>
-          <li data-level="0" title="Nov 15: 0 sessions"><span class="sr-only">Nov 15: 0 sessions</span></li>
-          <li data-level="0" title="Nov 16: 0 sessions"><span class="sr-only">Nov 16: 0 sessions</span></li>
-          <li data-level="0" title="Nov 17: 0 sessions"><span class="sr-only">Nov 17: 0 sessions</span></li>
-          <li data-level="0" title="Nov 18: 0 sessions"><span class="sr-only">Nov 18: 0 sessions</span></li>
-          <li data-level="0" title="Nov 19: 0 sessions"><span class="sr-only">Nov 19: 0 sessions</span></li>
-          <li data-level="0" title="Nov 20: 0 sessions"><span class="sr-only">Nov 20: 0 sessions</span></li>
-          <li data-level="0" title="Nov 21: 0 sessions"><span class="sr-only">Nov 21: 0 sessions</span></li>
-          <li data-level="0" title="Nov 22: 0 sessions"><span class="sr-only">Nov 22: 0 sessions</span></li>
-          <li data-level="0" title="Nov 23: 0 sessions"><span class="sr-only">Nov 23: 0 sessions</span></li>
-          <li data-level="0" title="Nov 24: 0 sessions"><span class="sr-only">Nov 24: 0 sessions</span></li>
-          <li data-level="0" title="Nov 25: 0 sessions"><span class="sr-only">Nov 25: 0 sessions</span></li>
-          <li data-level="0" title="Nov 26: 0 sessions"><span class="sr-only">Nov 26: 0 sessions</span></li>
-          <li data-level="0" title="Nov 27: 0 sessions"><span class="sr-only">Nov 27: 0 sessions</span></li>
-          <li data-level="0" title="Nov 28: 0 sessions"><span class="sr-only">Nov 28: 0 sessions</span></li>
-          <li data-level="0" title="Nov 29: 0 sessions"><span class="sr-only">Nov 29: 0 sessions</span></li>
-          <li data-level="0" title="Nov 30: 0 sessions"><span class="sr-only">Nov 30: 0 sessions</span></li>
-          <li data-level="0" title="Dec 1: 0 sessions"><span class="sr-only">Dec 1: 0 sessions</span></li>
-        </ol>
+        <div class="activity-grid" role="img"></div>
+        <div class="activity-months" aria-hidden="true"></div>
+        <p class="activity-date">Local Codex usage through <time datetime="2026-12-01">Dec 1, 2026</time></p>
+        <script id="token-data" type="application/json">{"through":"2026-12-01","daily":{"2026-11-10":20114844,"2026-11-11":2785029,"2026-11-16":1405913,"2026-11-17":26165298,"2026-11-19":7118206,"2026-11-20":9088091,"2026-11-24":228580,"2026-11-25":18407316,"2026-11-26":135909238,"2026-11-27":60892881,"2026-11-28":10513109,"2026-11-29":75776979,"2026-11-30":95685667,"2026-12-01":14688719}}</script>
       </figure>
     </section>
     <picture class="tile">
