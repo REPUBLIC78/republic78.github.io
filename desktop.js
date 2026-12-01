@@ -15,15 +15,15 @@ themeToggle.addEventListener('click', () => {
 });
 
 const discordButton = document.querySelector('#copy-discord');
-const discordUsername = discordButton.querySelector('small');
+const discordUsername = discordButton.dataset.username;
 const copyStatus = document.querySelector('.copy-status');
 discordButton.addEventListener('click', async () => {
   copyStatus.hidden = false;
   try {
-    await navigator.clipboard.writeText(discordUsername.textContent);
+    await navigator.clipboard.writeText(discordUsername);
     copyStatus.textContent = 'Discord username copied.';
   } catch {
-    copyStatus.textContent = `Copy manually: ${discordUsername.textContent}`;
+    copyStatus.textContent = `Copy manually: ${discordUsername}`;
   }
 });
 
