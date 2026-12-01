@@ -80,6 +80,16 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+@media (any-pointer: fine) and (forced-colors: none) {
+  :root {
+    --cursor-action: url("icons/cursor-hand.svg") 5 0, pointer;
+    cursor: url("icons/cursor-arrow.svg") 0 0, auto;
+  }
+
+  a[href],
+  button:enabled { cursor: var(--cursor-action); }
+}
+
 body {
   margin: 0;
   padding: clamp(6px, 1.8vw, 22px);
@@ -181,7 +191,7 @@ body {
   background: var(--folder);
   color: inherit;
   font: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-action, pointer);
 }
 
 .social-link {
@@ -215,10 +225,11 @@ body {
 .badges a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .webring {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: .3rem;
-  margin-top: .5rem;
   color: var(--text);
   font-size: .85rem;
   line-height: 1.25;
@@ -271,7 +282,7 @@ body {
   background: transparent;
   color: var(--muted);
   font: inherit;
-  cursor: pointer;
+  cursor: var(--cursor-action, pointer);
 }
 
 .activity-modes button:hover,
@@ -331,7 +342,7 @@ body {
   border-radius: 50%;
   background: #161616cd;
   color: white;
-  cursor: pointer;
+  cursor: var(--cursor-action, pointer);
 }
 
 .play::after {
