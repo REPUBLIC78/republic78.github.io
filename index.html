@@ -5,50 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c0c0c0">
   <title>OnWine</title>
-  <link rel="stylesheet" href="style.css?v=light-retro">
-  <script src="desktop.js?v=nicknames" defer></script>
+  <script>
+    try {
+      if (localStorage.getItem('republic78-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=violet-links">
+  <script src="desktop.js?v=violet-links" defer></script>
   <script src="activity.js" defer></script>
 </head>
 <body>
   <main class="folder" aria-label="Media">
-    <section class="profile" aria-labelledby="profile-title">
-      <div>
-        <h1 id="profile-title">About me</h1>
-        <p class="profile-basics">Saint Petersburg · 21 years old · 187 cm</p>
-        <dl class="profile-details">
-          <dt>Studies</dt>
-          <dd>Fourth-year student in Applied Informatics in Economics at Pushkin Leningrad State University.</dd>
-          <dt>Interests</dt>
-          <dd>Drawing, design, coding, and learning electric guitar.</dd>
-          <dt>Music</dt>
-          <dd>Breakcore, maidcore, Slava KPSS, and KSB Music.</dd>
-          <dt>Personality</dt>
-          <dd>ENFP · Initiator and public speaker.</dd>
-        </dl>
-        <p class="profile-note">F41.2 for a year.</p>
-      </div>
-      <figure class="activity" aria-labelledby="token-title">
-        <figcaption class="activity-header">
-          <strong id="token-title">Token activity</strong>
-          <div class="activity-modes" role="group" aria-label="Token activity view">
-            <button type="button" data-mode="daily" aria-pressed="true">By day</button>
-            <button type="button" data-mode="weekly" aria-pressed="false">By week</button>
-            <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+    <div class="intro">
+      <section class="profile" aria-labelledby="profile-title">
+        <div>
+          <h1 id="profile-title">About me</h1>
+          <p class="profile-basics">Saint Petersburg · 21 years old · 187 cm</p>
+          <dl class="profile-details">
+            <dt>Studies</dt>
+            <dd>Fourth-year student in Applied Informatics in Economics at Pushkin Leningrad State University.</dd>
+            <dt>Interests</dt>
+            <dd>Drawing, design, coding, and learning electric guitar.</dd>
+            <dt>Music</dt>
+            <dd>Breakcore, maidcore, Slava KPSS, and KSB Music.</dd>
+            <dt>Personality</dt>
+            <dd>ENFP · Initiator and public speaker.</dd>
+          </dl>
+          <p class="profile-note">F41.2 for a year.</p>
+        </div>
+        <figure class="activity" aria-labelledby="token-title">
+          <figcaption class="activity-header">
+            <strong id="token-title">Token activity</strong>
+            <div class="activity-modes" role="group" aria-label="Token activity view">
+              <button type="button" data-mode="daily" aria-pressed="true">By day</button>
+              <button type="button" data-mode="weekly" aria-pressed="false">By week</button>
+              <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+            </div>
+          </figcaption>
+          <div class="activity-grid" role="img"></div>
+          <div class="activity-months" aria-hidden="true"></div>
+          <p class="activity-date">Local Codex usage through <time datetime="2026-12-01">Dec 1, 2026</time></p>
+          <script id="token-data" type="application/json">{"through":"2026-12-01","daily":{"2026-11-10":20114844,"2026-11-11":2785029,"2026-11-16":1405913,"2026-11-17":26165298,"2026-11-19":7118206,"2026-11-20":9088091,"2026-11-24":228580,"2026-11-25":18407316,"2026-11-26":135909238,"2026-11-27":60892881,"2026-11-28":10513109,"2026-11-29":75776979,"2026-11-30":95685667,"2026-12-01":14688719}}</script>
+        </figure>
+      </section>
+      <div class="intro-side">
+        <div class="intro-media">
+          <picture class="tile">
+            <source media="(prefers-reduced-motion: reduce)" srcset="media/ascii.webp">
+            <img src="media/ascii.gif" alt="ASCII animation">
+          </picture>
+          <div class="tile video-tile">
+            <video controls playsinline preload="none" poster="media/clip-01.webp" src="media/clip-01.mp4" aria-label="Video 1"></video>
+            <button class="play" type="button" aria-label="Play video 1" hidden></button>
           </div>
-        </figcaption>
-        <div class="activity-grid" role="img"></div>
-        <div class="activity-months" aria-hidden="true"></div>
-        <p class="activity-date">Local Codex usage through <time datetime="2026-12-01">Dec 1, 2026</time></p>
-        <script id="token-data" type="application/json">{"through":"2026-12-01","daily":{"2026-11-10":20114844,"2026-11-11":2785029,"2026-11-16":1405913,"2026-11-17":26165298,"2026-11-19":7118206,"2026-11-20":9088091,"2026-11-24":228580,"2026-11-25":18407316,"2026-11-26":135909238,"2026-11-27":60892881,"2026-11-28":10513109,"2026-11-29":75776979,"2026-11-30":95685667,"2026-12-01":14688719}}</script>
-      </figure>
-    </section>
-    <picture class="tile">
-      <source media="(prefers-reduced-motion: reduce)" srcset="media/ascii.webp">
-      <img src="media/ascii.gif" alt="ASCII animation">
-    </picture>
-    <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-01.webp" src="media/clip-01.mp4" aria-label="Video 1"></video>
-      <button class="play" type="button" aria-label="Play video 1" hidden></button>
+        </div>
+        <nav class="social" aria-label="Social links">
+          <div class="social-header">
+            <strong>Links</strong>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+          </div>
+          <div class="social-links">
+            <a class="social-link" href="https://t.me/Oleg_Leyfman"><span class="social-icon telegram" aria-hidden="true"></span><span>Telegram</span></a>
+            <a class="social-link" href="https://vk.ru/oleg_leyfman"><span class="social-icon vk" aria-hidden="true"></span><span>VK</span></a>
+            <a class="social-link" href="https://www.youtube.com/@republic78"><span class="social-icon youtube" aria-hidden="true"></span><span>YouTube</span></a>
+            <a class="social-link" href="https://t.me/onwine_arts"><span class="social-icon telegram" aria-hidden="true"></span><span>OnWine Arts</span></a>
+            <a class="social-link" href="https://t.me/neyrosyrniki"><span class="social-icon telegram" aria-hidden="true"></span><span>Neyrosyrniki</span></a>
+            <a class="social-link" href="https://steamcommunity.com/profiles/76561198999477314/"><span class="social-icon steam" aria-hidden="true"></span><span>Steam</span></a>
+            <a class="social-link" href="https://vk.ru/neyrosyrniki"><span class="social-icon vk" aria-hidden="true"></span><span>Neyrosyrniki VK</span></a>
+            <button class="social-link" type="button" aria-label="Copy Discord username" id="copy-discord"><span class="social-icon discord" aria-hidden="true"></span><span>Discord<small>republic78_38774</small></span></button>
+            <a class="social-link" href="https://ru.pinterest.com/onwine404/"><span class="social-icon pinterest" aria-hidden="true"></span><span>Pinterest</span></a>
+            <a class="social-link" href="https://github.com/REPUBLIC78"><span class="social-icon github" aria-hidden="true"></span><span>GitHub</span></a>
+          </div>
+          <p class="copy-status" role="status" hidden></p>
+        </nav>
+      </div>
     </div>
     <picture class="tile">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/silhouette.webp">

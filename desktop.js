@@ -1,5 +1,32 @@
 const videos = [...document.querySelectorAll('.video-tile video')];
 
+const themeToggle = document.querySelector('#theme-toggle');
+const root = document.documentElement;
+themeToggle.hidden = false;
+themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+
+themeToggle.addEventListener('click', () => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  try {
+    localStorage.setItem('republic78-theme', root.dataset.theme);
+  } catch {}
+});
+
+const discordButton = document.querySelector('#copy-discord');
+const discordUsername = discordButton.querySelector('small');
+const copyStatus = document.querySelector('.copy-status');
+discordButton.addEventListener('click', async () => {
+  copyStatus.hidden = false;
+  try {
+    await navigator.clipboard.writeText(discordUsername.textContent);
+    copyStatus.textContent = 'Discord username copied.';
+  } catch {
+    copyStatus.textContent = `Copy manually: ${discordUsername.textContent}`;
+  }
+});
+
 const titles = ['OnWine', 'Kedarusa', 'Ø', 'Олег Лейфман'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let titleTimer;
