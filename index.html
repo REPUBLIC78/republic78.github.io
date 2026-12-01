@@ -17,9 +17,8 @@
 <body>
   <main class="folder" aria-label="Media">
     <div class="intro">
-      <section class="profile" aria-labelledby="profile-title">
+      <section class="profile" aria-label="Profile">
         <div>
-          <h1 id="profile-title">About me</h1>
           <p class="profile-basics">Saint Petersburg · 21 years old · 187 cm</p>
           <dl class="profile-details">
             <dt>Studies</dt>
@@ -54,10 +53,10 @@
             <source media="(prefers-reduced-motion: reduce)" srcset="media/rainbow.webp">
             <img src="media/rainbow.gif" alt="Character against a rainbow">
           </picture>
-          <div class="tile video-tile">
-            <video controls playsinline preload="none" poster="media/clip-01.webp" src="media/clip-01.mp4" aria-label="Video 1"></video>
-            <button class="play" type="button" aria-label="Play video 1" hidden></button>
-          </div>
+          <picture class="tile">
+            <source media="(prefers-reduced-motion: reduce)" srcset="media/headphones.webp">
+            <img src="media/headphones.gif" alt="Character wearing headphones">
+          </picture>
         </div>
         <nav class="social" aria-label="Social links">
           <div class="social-links">
@@ -101,10 +100,10 @@
       <source media="(prefers-reduced-motion: reduce)" srcset="media/night.webp">
       <img src="media/night.gif" alt="Courtyard at night">
     </picture>
-    <picture class="tile">
-      <source media="(prefers-reduced-motion: reduce)" srcset="media/headphones.webp">
-      <img src="media/headphones.gif" alt="Character wearing headphones">
-    </picture>
+    <div class="tile video-tile">
+      <video controls playsinline preload="none" poster="media/clip-01.webp" src="media/clip-01.mp4" aria-label="Video 1"></video>
+      <button class="play" type="button" aria-label="Play video 1" hidden></button>
+    </div>
     <div class="tile video-tile">
       <video controls playsinline preload="none" poster="media/clip-05.webp" src="media/clip-05.mp4" aria-label="Video 5"></video>
       <button class="play" type="button" aria-label="Play video 5" hidden></button>

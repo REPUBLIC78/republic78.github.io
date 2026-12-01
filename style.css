@@ -129,12 +129,6 @@ body {
   font: .9375rem / 1.45 system-ui, sans-serif;
 }
 
-.profile h1 {
-  margin: 0 0 .25rem;
-  font-size: clamp(1.45rem, 3vw, 2rem);
-  line-height: 1.1;
-}
-
 .profile-basics {
   margin: 0 0 .85rem;
   color: var(--muted);
