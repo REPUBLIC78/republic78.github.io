@@ -1,70 +1,123 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c0c0c0">
   <title>OnWine</title>
-  <link rel="stylesheet" href="style.css?v=gallery">
+  <link rel="stylesheet" href="style.css?v=profile">
   <script src="desktop.js?v=nicknames" defer></script>
 </head>
 <body>
-  <main class="folder" aria-label="Медиа">
+  <main class="folder" aria-label="Media">
+    <section class="profile" aria-labelledby="profile-title">
+      <div>
+        <h1 id="profile-title">About me</h1>
+        <p class="profile-basics">Saint Petersburg · 21 years old · 187 cm</p>
+        <dl class="profile-details">
+          <dt>Studies</dt>
+          <dd>Fourth-year student in Applied Informatics in Economics at Pushkin Leningrad State University.</dd>
+          <dt>Interests</dt>
+          <dd>Drawing, design, coding, and learning electric guitar.</dd>
+          <dt>Music</dt>
+          <dd>Breakcore, maidcore, Slava KPSS, and KSB Music.</dd>
+          <dt>Personality</dt>
+          <dd>ENFP · Initiator and public speaker.</dd>
+        </dl>
+        <p class="profile-note">F41.2 for a year.</p>
+      </div>
+      <figure class="activity">
+        <figcaption>
+          <strong>Codex activity</strong>
+          <small>Nov 4–Dec 1, 2026 · Local sessions</small>
+        </figcaption>
+        <ol class="activity-grid" aria-label="Codex sessions per day" role="list">
+          <li data-level="0" title="Nov 4: 0 sessions"><span class="sr-only">Nov 4: 0 sessions</span></li>
+          <li data-level="0" title="Nov 5: 0 sessions"><span class="sr-only">Nov 5: 0 sessions</span></li>
+          <li data-level="0" title="Nov 6: 0 sessions"><span class="sr-only">Nov 6: 0 sessions</span></li>
+          <li data-level="0" title="Nov 7: 0 sessions"><span class="sr-only">Nov 7: 0 sessions</span></li>
+          <li data-level="0" title="Nov 8: 0 sessions"><span class="sr-only">Nov 8: 0 sessions</span></li>
+          <li data-level="0" title="Nov 9: 0 sessions"><span class="sr-only">Nov 9: 0 sessions</span></li>
+          <li data-level="0" title="Nov 10: 0 sessions"><span class="sr-only">Nov 10: 0 sessions</span></li>
+          <li data-level="0" title="Nov 11: 0 sessions"><span class="sr-only">Nov 11: 0 sessions</span></li>
+          <li data-level="0" title="Nov 12: 0 sessions"><span class="sr-only">Nov 12: 0 sessions</span></li>
+          <li data-level="0" title="Nov 13: 0 sessions"><span class="sr-only">Nov 13: 0 sessions</span></li>
+          <li data-level="0" title="Nov 14: 0 sessions"><span class="sr-only">Nov 14: 0 sessions</span></li>
+          <li data-level="0" title="Nov 15: 0 sessions"><span class="sr-only">Nov 15: 0 sessions</span></li>
+          <li data-level="0" title="Nov 16: 0 sessions"><span class="sr-only">Nov 16: 0 sessions</span></li>
+          <li data-level="0" title="Nov 17: 0 sessions"><span class="sr-only">Nov 17: 0 sessions</span></li>
+          <li data-level="0" title="Nov 18: 0 sessions"><span class="sr-only">Nov 18: 0 sessions</span></li>
+          <li data-level="0" title="Nov 19: 0 sessions"><span class="sr-only">Nov 19: 0 sessions</span></li>
+          <li data-level="0" title="Nov 20: 0 sessions"><span class="sr-only">Nov 20: 0 sessions</span></li>
+          <li data-level="0" title="Nov 21: 0 sessions"><span class="sr-only">Nov 21: 0 sessions</span></li>
+          <li data-level="0" title="Nov 22: 0 sessions"><span class="sr-only">Nov 22: 0 sessions</span></li>
+          <li data-level="0" title="Nov 23: 0 sessions"><span class="sr-only">Nov 23: 0 sessions</span></li>
+          <li data-level="0" title="Nov 24: 0 sessions"><span class="sr-only">Nov 24: 0 sessions</span></li>
+          <li data-level="0" title="Nov 25: 0 sessions"><span class="sr-only">Nov 25: 0 sessions</span></li>
+          <li data-level="0" title="Nov 26: 0 sessions"><span class="sr-only">Nov 26: 0 sessions</span></li>
+          <li data-level="0" title="Nov 27: 0 sessions"><span class="sr-only">Nov 27: 0 sessions</span></li>
+          <li data-level="0" title="Nov 28: 0 sessions"><span class="sr-only">Nov 28: 0 sessions</span></li>
+          <li data-level="0" title="Nov 29: 0 sessions"><span class="sr-only">Nov 29: 0 sessions</span></li>
+          <li data-level="0" title="Nov 30: 0 sessions"><span class="sr-only">Nov 30: 0 sessions</span></li>
+          <li data-level="0" title="Dec 1: 0 sessions"><span class="sr-only">Dec 1: 0 sessions</span></li>
+        </ol>
+      </figure>
+    </section>
     <picture class="tile">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/ascii.webp">
-      <img src="media/ascii.gif" alt="ASCII-анимация">
+      <img src="media/ascii.gif" alt="ASCII animation">
     </picture>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-01.webp" src="media/clip-01.mp4" aria-label="Видео 1"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 1" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-01.webp" src="media/clip-01.mp4" aria-label="Video 1"></video>
+      <button class="play" type="button" aria-label="Play video 1" hidden></button>
     </div>
     <picture class="tile">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/silhouette.webp">
-      <img src="media/silhouette.gif" alt="Чёрно-белый силуэт">
+      <img src="media/silhouette.gif" alt="Black-and-white silhouette">
     </picture>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-02.webp" src="media/clip-02.mp4" aria-label="Видео 2"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 2" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-02.webp" src="media/clip-02.mp4" aria-label="Video 2"></video>
+      <button class="play" type="button" aria-label="Play video 2" hidden></button>
     </div>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-03.webp" src="media/clip-03.mp4" aria-label="Видео 3"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 3" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-03.webp" src="media/clip-03.mp4" aria-label="Video 3"></video>
+      <button class="play" type="button" aria-label="Play video 3" hidden></button>
     </div>
     <picture class="tile">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/rainbow.webp">
-      <img src="media/rainbow.gif" alt="Персонаж на фоне радуги">
+      <img src="media/rainbow.gif" alt="Character against a rainbow">
     </picture>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-04.webp" src="media/clip-04.mp4" aria-label="Видео 4"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 4" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-04.webp" src="media/clip-04.mp4" aria-label="Video 4"></video>
+      <button class="play" type="button" aria-label="Play video 4" hidden></button>
     </div>
     <picture class="tile">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/night.webp">
-      <img src="media/night.gif" alt="Ночной двор">
+      <img src="media/night.gif" alt="Courtyard at night">
     </picture>
     <picture class="tile">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/headphones.webp">
-      <img src="media/headphones.gif" alt="Персонаж в наушниках">
+      <img src="media/headphones.gif" alt="Character wearing headphones">
     </picture>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-05.webp" src="media/clip-05.mp4" aria-label="Видео 5"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 5" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-05.webp" src="media/clip-05.mp4" aria-label="Video 5"></video>
+      <button class="play" type="button" aria-label="Play video 5" hidden></button>
     </div>
     <picture class="tile">
       <source media="(prefers-reduced-motion: reduce)" srcset="media/magenta.webp">
-      <img src="media/magenta.gif" alt="Портрет на ярко-розовом фоне">
+      <img src="media/magenta.gif" alt="Portrait against a bright pink background">
     </picture>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-06.webp" src="media/clip-06.mp4" aria-label="Видео 6"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 6" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-06.webp" src="media/clip-06.mp4" aria-label="Video 6"></video>
+      <button class="play" type="button" aria-label="Play video 6" hidden></button>
     </div>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-07.webp" src="media/clip-07.mp4" aria-label="Видео 7"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 7" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-07.webp" src="media/clip-07.mp4" aria-label="Video 7"></video>
+      <button class="play" type="button" aria-label="Play video 7" hidden></button>
     </div>
     <div class="tile video-tile">
-      <video controls playsinline preload="none" poster="media/clip-08.webp" src="media/clip-08.mp4" aria-label="Видео 8"></video>
-      <button class="play" type="button" aria-label="Воспроизвести видео 8" hidden></button>
+      <video controls playsinline preload="none" poster="media/clip-08.webp" src="media/clip-08.mp4" aria-label="Video 8"></video>
+      <button class="play" type="button" aria-label="Play video 8" hidden></button>
     </div>
   </main>
 </body>
