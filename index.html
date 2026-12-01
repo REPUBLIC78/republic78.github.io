@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122521">
+  <meta name="description" content="Сайт Republic78 готовится к запуску.">
+  <title>Republic78 — сайт готовится к запуску</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #122521;
+      color: #f3f5e9;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+    }
+    main {
+      width: min(56rem, calc(100% - 3rem));
+      margin-inline: auto;
+      padding-block: 4rem;
+      animation: enter 500ms ease-out both;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 11vw, 8rem);
+      line-height: 1;
+      letter-spacing: -.075em;
+    }
+    h1 span { color: #d3ef84; }
+    p {
+      margin: 1.5rem 0 0;
+      padding-block-start: 1.25rem;
+      border-top: 1px solid #6b8477;
+      color: #c4d2c8;
+      font-size: clamp(1rem, 2.4vw, 1.375rem);
+    }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Republic<span>78</span></h1>
+    <p>Сайт готовится к запуску.</p>
+  </main>
+</body>
+</html>
