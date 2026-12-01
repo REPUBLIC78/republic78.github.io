@@ -1,5 +1,43 @@
 const videos = [...document.querySelectorAll('.video-tile video')];
 
+const titles = ['OnWine', 'Kedarusa', 'Ø', 'Олег Лейфман'];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let titleTimer;
+
+function animateTitle() {
+  clearTimeout(titleTimer);
+  document.title = titles[0];
+  if (reducedMotion.matches) return;
+
+  let index = 0;
+  let length = titles[0].length;
+  let erasing = true;
+
+  function step() {
+    const name = titles[index];
+    const fromRight = index % 2 !== 0;
+    length += erasing ? -1 : 1;
+    const fragment = fromRight ? name.slice(name.length - length) : name.slice(0, length);
+    document.title = fragment || '▌';
+
+    if (erasing && length === 0) {
+      index = (index + 1) % titles.length;
+      erasing = false;
+      titleTimer = setTimeout(step, 160);
+    } else if (!erasing && length === name.length) {
+      erasing = true;
+      titleTimer = setTimeout(step, 2200);
+    } else {
+      titleTimer = setTimeout(step, erasing ? 75 : 125);
+    }
+  }
+
+  titleTimer = setTimeout(step, 2200);
+}
+
+reducedMotion.addEventListener('change', animateTitle);
+animateTitle();
+
 for (const video of videos) {
   const button = video.nextElementSibling;
   video.controls = false;
