@@ -31,7 +31,18 @@ const titles = ['OnWine', 'Kedarusa', 'Ø', 'Олег Лейфман'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const gifToggle = document.querySelector('#gif-toggle');
 const stillImages = document.querySelectorAll('picture source[media="(prefers-reduced-motion: reduce)"]');
+const orbit = document.querySelector('.orbit-preview');
+const orbitStill = orbit.querySelector('source');
+const orbitGif = orbit.querySelector('img');
+const orbitToggle = document.querySelector('#orbit-toggle');
+const galleryGifs = [...document.querySelectorAll('picture.tile')].map(picture => ({
+  gif: picture.querySelector('img').getAttribute('src'),
+  still: picture.querySelector('source').getAttribute('srcset')
+}));
 let playGifs = false;
+let orbitIndex = -1;
+let rotationPaused = false;
+let orbitTimer;
 
 try {
   playGifs = localStorage.getItem('republic78-play-gifs') === 'true';
@@ -43,7 +54,41 @@ function updateGifs() {
   for (const source of stillImages) {
     source.media = playGifs ? 'not all' : reducedMotion.media;
   }
+  updateRotation();
 }
+
+function showAnotherGif() {
+  const count = galleryGifs.length;
+  if (count < 2) return;
+  orbitIndex = orbitIndex < 0
+    ? Math.floor(Math.random() * count)
+    : (orbitIndex + 1 + Math.floor(Math.random() * (count - 1))) % count;
+  const selected = galleryGifs[orbitIndex];
+  orbitStill.srcset = selected.still;
+  orbitGif.src = selected.gif;
+}
+
+function updateRotation() {
+  clearInterval(orbitTimer);
+  const canRotate = (!reducedMotion.matches || playGifs) && galleryGifs.length > 1;
+  orbitToggle.hidden = !canRotate;
+  orbitToggle.textContent = rotationPaused ? 'Resume rotation' : 'Pause rotation';
+  if (canRotate && !rotationPaused && !document.hidden) {
+    orbitTimer = setInterval(showAnotherGif, 6000);
+  }
+}
+
+orbit.disabled = galleryGifs.length < 2;
+orbit.addEventListener('click', () => {
+  showAnotherGif();
+  updateRotation();
+});
+orbitToggle.addEventListener('click', () => {
+  rotationPaused = !rotationPaused;
+  updateRotation();
+});
+document.addEventListener('visibilitychange', updateRotation);
+showAnotherGif();
 
 gifToggle.addEventListener('click', () => {
   playGifs = !playGifs;
