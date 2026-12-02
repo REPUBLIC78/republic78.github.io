@@ -26,8 +26,8 @@
       if (localStorage.getItem('republic78-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=retro-cursor">
-  <script src="desktop.js?v=compact-links" defer></script>
+  <link rel="stylesheet" href="style.css?v=gif-playback">
+  <script src="desktop.js?v=gif-playback" defer></script>
   <script src="activity.js" defer></script>
 </head>
 <body>
@@ -39,6 +39,7 @@
     </nav>
     <div class="intro">
       <div class="intro-side">
+        <button id="gif-toggle" class="social-link" type="button" aria-pressed="false" hidden>Play GIFs</button>
         <div class="intro-media">
           <picture class="tile">
             <source media="(prefers-reduced-motion: reduce)" srcset="media/rainbow.webp">

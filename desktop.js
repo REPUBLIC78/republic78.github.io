@@ -29,6 +29,33 @@ discordButton.addEventListener('click', async () => {
 
 const titles = ['OnWine', 'Kedarusa', 'Ø', 'Олег Лейфман'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const gifToggle = document.querySelector('#gif-toggle');
+const stillImages = document.querySelectorAll('picture source[media="(prefers-reduced-motion: reduce)"]');
+let playGifs = false;
+
+try {
+  playGifs = localStorage.getItem('republic78-play-gifs') === 'true';
+} catch {}
+
+function updateGifs() {
+  gifToggle.hidden = !reducedMotion.matches;
+  gifToggle.setAttribute('aria-pressed', String(playGifs));
+  for (const source of stillImages) {
+    source.media = playGifs ? 'not all' : reducedMotion.media;
+  }
+}
+
+gifToggle.addEventListener('click', () => {
+  playGifs = !playGifs;
+  updateGifs();
+  try {
+    localStorage.setItem('republic78-play-gifs', String(playGifs));
+  } catch {}
+});
+
+reducedMotion.addEventListener('change', updateGifs);
+updateGifs();
+
 let titleTimer;
 
 function animateTitle() {
