@@ -13,7 +13,6 @@
   --folder: #f7f7f7;
   --panel: #fff;
   --space-shade: #f4edff;
-  --like-color: #9c235c;
   --text: #242424;
   --muted: #505a66;
   --accent: #084f87;
@@ -36,7 +35,6 @@
   --folder: #201b27;
   --panel: #2b2533;
   --space-shade: #21172e;
-  --like-color: #ff9fc6;
   --text: #f3edf6;
   --muted: #c2b9cb;
   --accent: #94ceff;
@@ -138,27 +136,6 @@ body {
   height: 100%;
   object-fit: contain;
 }
-
-.media-card { min-width: 0; align-self: start; }
-.media-card > .tile { display: block; }
-
-.media-like {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin: .2rem auto 0;
-  padding: 0;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--muted);
-  font: 1.15rem / 1 system-ui, sans-serif;
-  cursor: var(--cursor-action, pointer);
-}
-
-.media-like:hover,
-.media-like[aria-pressed="true"] { color: var(--like-color); border-color: currentColor; }
-.media-like:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .profile,
 .social {
