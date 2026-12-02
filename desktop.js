@@ -13,6 +13,14 @@ folder.append(...mediaTiles.slice(topTileCount));
 
 const videos = [...document.querySelectorAll('.video-tile video')];
 
+const profileNotes = document.querySelector('.profile-notes');
+const narrowProfile = window.matchMedia('(max-width: 680px)');
+function updateNotesLayout() {
+  profileNotes.open = !narrowProfile.matches;
+}
+narrowProfile.addEventListener('change', updateNotesLayout);
+updateNotesLayout();
+
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
 themeToggle.hidden = false;
