@@ -8,8 +8,42 @@ for (let index = mediaTiles.length - 1; index > 0; index--) {
   [mediaTiles[index], mediaTiles[other]] = [mediaTiles[other], mediaTiles[index]];
 }
 
-introMedia.append(...mediaTiles.slice(0, topTileCount));
-folder.append(...mediaTiles.slice(topTileCount));
+const mediaCards = mediaTiles.map(tile => {
+  const media = tile.querySelector('img, video');
+  const label = media.getAttribute('alt') ?? media.getAttribute('aria-label');
+  const key = `republic78-like:${media.getAttribute('src')}`;
+  const card = document.createElement('div');
+  const button = document.createElement('button');
+  let liked = false;
+
+  try {
+    liked = localStorage.getItem(key) === 'true';
+  } catch {}
+
+  function showLike() {
+    button.setAttribute('aria-pressed', String(liked));
+    button.textContent = liked ? '♥' : '♡';
+  }
+
+  button.type = 'button';
+  button.className = 'media-like';
+  button.setAttribute('aria-label', `Like ${label}`);
+  button.addEventListener('click', () => {
+    liked = !liked;
+    showLike();
+    try {
+      if (liked) localStorage.setItem(key, 'true');
+      else localStorage.removeItem(key);
+    } catch {}
+  });
+  showLike();
+  card.className = 'media-card';
+  card.append(tile, button);
+  return card;
+});
+
+introMedia.append(...mediaCards.slice(0, topTileCount));
+folder.append(...mediaCards.slice(topTileCount));
 
 const videos = [...document.querySelectorAll('.video-tile video')];
 
