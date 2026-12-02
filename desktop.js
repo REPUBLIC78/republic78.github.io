@@ -1,3 +1,16 @@
+const folder = document.querySelector('.folder');
+const introMedia = folder.querySelector('.intro-media');
+const topTileCount = introMedia.children.length;
+const mediaTiles = [...introMedia.children, ...folder.querySelectorAll(':scope > .tile')];
+
+for (let index = mediaTiles.length - 1; index > 0; index--) {
+  const other = Math.floor(Math.random() * (index + 1));
+  [mediaTiles[index], mediaTiles[other]] = [mediaTiles[other], mediaTiles[index]];
+}
+
+introMedia.append(...mediaTiles.slice(0, topTileCount));
+folder.append(...mediaTiles.slice(topTileCount));
+
 const videos = [...document.querySelectorAll('.video-tile video')];
 
 const themeToggle = document.querySelector('#theme-toggle');
