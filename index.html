@@ -26,8 +26,8 @@
       if (localStorage.getItem('republic78-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=music-shelf">
-  <script src="desktop.js?v=music-shelf" defer></script>
+  <link rel="stylesheet" href="style.css?v=music-list">
+  <script src="desktop.js?v=music-list" defer></script>
   <script src="github-activity.js" defer></script>
   <script src="activity.js?v=ru-profile" defer></script>
   <script src="webring.js" defer></script>
@@ -145,48 +145,94 @@
               <svg class="profile-icon" viewBox="0 0 24 24" role="img" aria-label="В наушниках"><title>В наушниках</title><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v5H5a2 2 0 0 1-2-2v-5Zm18 0h-3a2 2 0 0 0-2 2v5h3a2 2 0 0 0 2-2v-5Z"/></svg>
               <p>Техно, эмбиент, мейдкор, данжен-синт и вокалоид.</p>
             </div>
-            <div class="music-navigation">
-              <button type="button" class="social-link" data-track-step="-1" aria-controls="music-tracks" aria-label="Предыдущие треки">←</button>
-              <button type="button" class="social-link" data-track-step="1" aria-controls="music-tracks" aria-label="Следующие треки">→</button>
-            </div>
+            <label class="music-volume" hidden>Громкость
+              <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.75">
+            </label>
           </div>
-          <div class="music-tracks" id="music-tracks" tabindex="0" role="group" aria-label="Список треков">
-            <article class="track-card">
-              <h3 id="music-lexapro">Lexapro Doesn’t Work</h3>
-              <p>Cynthoni / Sewerslvt</p>
+          <div class="music-progress" hidden>
+            <span id="music-elapsed" aria-hidden="true">00:00</span>
+            <input id="music-seek" type="range" min="0" max="0" step="1" value="0" aria-label="Позиция воспроизведения" disabled>
+          </div>
+          <ul class="music-tracks" id="music-tracks" aria-label="Список треков">
+            <li class="track-row">
+              <button type="button" class="track-play" aria-label="Слушать: Lexapro Doesn’t Work" hidden></button>
+              <span class="track-cover track-placeholder" aria-hidden="true">♫</span>
+              <div class="track-info">
+                <h3 id="music-lexapro">Lexapro Doesn’t Work</h3>
+                <p>Cynthoni / Sewerslvt</p>
+              </div>
+              <span class="track-duration" aria-label="Длительность 07:23">07:23</span>
+              <a class="track-download" href="media/audio/lexapro-doesnt-work.mp3" download aria-label="Скачать: Lexapro Doesn’t Work" title="Скачать MP3">↓</a>
               <audio controls preload="none" aria-labelledby="music-lexapro" src="media/audio/lexapro-doesnt-work.mp3"></audio>
-            </article>
-            <article class="track-card">
-              <h3 id="music-all-the-joy">all the joy in life was gone once you left</h3>
-              <p>Sewerslvt</p>
+            </li>
+            <li class="track-row">
+              <button type="button" class="track-play" aria-label="Слушать: all the joy in life was gone once you left" hidden></button>
+              <img class="track-cover" src="media/audio/all-the-joy.webp" width="36" height="36" alt="">
+              <div class="track-info">
+                <h3 id="music-all-the-joy">all the joy in life was gone once you left</h3>
+                <p>Sewerslvt</p>
+              </div>
+              <span class="track-duration" aria-label="Длительность 06:36">06:36</span>
+              <a class="track-download" href="media/audio/all-the-joy.mp3" download aria-label="Скачать: all the joy in life was gone once you left" title="Скачать MP3">↓</a>
               <audio controls preload="none" aria-labelledby="music-all-the-joy" src="media/audio/all-the-joy.mp3"></audio>
-            </article>
-            <article class="track-card">
-              <h3 id="music-still-life">натюрморт серых улиц</h3>
-              <p>yulochka</p>
+            </li>
+            <li class="track-row">
+              <button type="button" class="track-play" aria-label="Слушать: натюрморт серых улиц" hidden></button>
+              <img class="track-cover" src="media/audio/natyurmort-serykh-ulic.webp" width="36" height="36" alt="">
+              <div class="track-info">
+                <h3 id="music-still-life">натюрморт серых улиц</h3>
+                <p>yulochka</p>
+              </div>
+              <span class="track-duration" aria-label="Длительность 03:50">03:50</span>
+              <a class="track-download" href="media/audio/natyurmort-serykh-ulic.mp3" download aria-label="Скачать: натюрморт серых улиц" title="Скачать MP3">↓</a>
               <audio controls preload="none" aria-labelledby="music-still-life" src="media/audio/natyurmort-serykh-ulic.mp3"></audio>
-            </article>
-            <article class="track-card">
-              <h3 id="music-xtal">Xtal</h3>
-              <p>Aphex Twin</p>
+            </li>
+            <li class="track-row">
+              <button type="button" class="track-play" aria-label="Слушать: Xtal" hidden></button>
+              <span class="track-cover track-placeholder" aria-hidden="true">♫</span>
+              <div class="track-info">
+                <h3 id="music-xtal">Xtal</h3>
+                <p>Aphex Twin</p>
+              </div>
+              <span class="track-duration" aria-label="Длительность 04:53">04:53</span>
+              <a class="track-download" href="media/audio/xtal.mp3" download aria-label="Скачать: Xtal" title="Скачать MP3">↓</a>
               <audio controls preload="none" aria-labelledby="music-xtal" src="media/audio/xtal.mp3"></audio>
-            </article>
-            <article class="track-card">
-              <h3 id="music-kraetze">Krätze</h3>
-              <p>Grausamkeit</p>
+            </li>
+            <li class="track-row">
+              <button type="button" class="track-play" aria-label="Слушать: Krätze" hidden></button>
+              <img class="track-cover" src="media/audio/kraetze.webp" width="36" height="36" alt="">
+              <div class="track-info">
+                <h3 id="music-kraetze">Krätze</h3>
+                <p>Grausamkeit</p>
+              </div>
+              <span class="track-duration" aria-label="Длительность 10:10">10:10</span>
+              <a class="track-download" href="media/audio/kraetze.mp3" download aria-label="Скачать: Krätze" title="Скачать MP3">↓</a>
               <audio controls preload="none" aria-labelledby="music-kraetze" src="media/audio/kraetze.mp3"></audio>
-            </article>
-            <article class="track-card">
-              <h3 id="music-in-affliction">In Affliction</h3>
-              <p>Yakui The Maid</p>
+            </li>
+            <li class="track-row">
+              <button type="button" class="track-play" aria-label="Слушать: In Affliction" hidden></button>
+              <span class="track-cover track-placeholder" aria-hidden="true">♫</span>
+              <div class="track-info">
+                <h3 id="music-in-affliction">In Affliction</h3>
+                <p>Yakui The Maid</p>
+              </div>
+              <span class="track-duration" aria-label="Длительность 03:49">03:49</span>
+              <a class="track-download" href="media/audio/in-affliction.mp3" download aria-label="Скачать: In Affliction" title="Скачать MP3">↓</a>
               <audio controls preload="none" aria-labelledby="music-in-affliction" src="media/audio/in-affliction.mp3"></audio>
-            </article>
-            <article class="track-card">
-              <h3 id="music-outsider">outsider</h3>
-              <p>Akui The Maid feat. Harai The Maid</p>
+            </li>
+            <li class="track-row">
+              <button type="button" class="track-play" aria-label="Слушать: outsider" hidden></button>
+              <span class="track-cover track-placeholder" aria-hidden="true">♫</span>
+              <div class="track-info">
+                <h3 id="music-outsider">outsider</h3>
+                <p>Akui The Maid feat. Harai The Maid</p>
+              </div>
+              <span class="track-duration" aria-label="Длительность 03:05">03:05</span>
+              <a class="track-download" href="media/audio/outsider.mp3" download aria-label="Скачать: outsider" title="Скачать MP3">↓</a>
               <audio controls preload="none" aria-labelledby="music-outsider" src="media/audio/outsider.mp3"></audio>
-            </article>
-          </div>
+            </li>
+          </ul>
+          <p class="music-error" role="status" hidden></p>
         </section>
         <div class="profile-stats">
           <figure class="activity" aria-labelledby="token-title">

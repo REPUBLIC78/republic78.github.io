@@ -14,34 +14,70 @@ folder.append(...mediaTiles.slice(topTileCount));
 const videos = [...document.querySelectorAll('.video-tile video')];
 
 const musicTracks = document.querySelector('#music-tracks');
-const [previousTrack, nextTrack] = document.querySelectorAll('[data-track-step]');
-const tracks = [...musicTracks.querySelectorAll('audio')];
+const musicVolume = document.querySelector('#music-volume');
+const musicSeek = document.querySelector('#music-seek');
+const musicElapsed = document.querySelector('#music-elapsed');
+const musicError = document.querySelector('.music-error');
+let currentTrack = null;
 
-function updateTrackArrows() {
-  previousTrack.disabled = musicTracks.scrollLeft <= 1;
-  nextTrack.disabled = musicTracks.scrollLeft + musicTracks.clientWidth >= musicTracks.scrollWidth - 1;
+function updateMusicProgress() {
+  const duration = currentTrack?.duration;
+  const seconds = Math.floor(currentTrack?.currentTime ?? 0);
+  musicSeek.disabled = !Number.isFinite(duration);
+  musicSeek.max = musicSeek.disabled ? 0 : duration;
+  musicSeek.value = seconds;
+  musicElapsed.textContent = [Math.floor(seconds / 60), seconds % 60]
+    .map(value => String(value).padStart(2, '0')).join(':');
 }
 
-for (const button of [previousTrack, nextTrack]) {
+musicVolume.closest('label').hidden = false;
+musicSeek.closest('.music-progress').hidden = false;
+musicVolume.addEventListener('input', () => {
+  if (currentTrack) currentTrack.volume = musicVolume.valueAsNumber;
+});
+musicSeek.addEventListener('input', () => {
+  if (currentTrack && !musicSeek.disabled) currentTrack.currentTime = musicSeek.valueAsNumber;
+});
+
+for (const row of musicTracks.children) {
+  const track = row.querySelector('audio');
+  const button = row.querySelector('.track-play');
+  const title = row.querySelector('h3').textContent;
+  button.hidden = false;
+  track.hidden = true;
+
   button.addEventListener('click', () => {
-    const [first, second] = musicTracks.children;
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    const direction = Number(button.dataset.trackStep);
-    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-    musicTracks.scrollBy({ left: direction * step, behavior });
-  });
-}
-
-musicTracks.addEventListener('scroll', updateTrackArrows, { passive: true });
-new ResizeObserver(updateTrackArrows).observe(musicTracks);
-updateTrackArrows();
-
-for (const track of tracks) {
-  track.addEventListener('play', () => {
-    for (const other of tracks) {
-      if (other !== track && !other.paused) other.pause();
+    if (!track.paused) {
+      track.pause();
+      return;
     }
+
+    if (currentTrack !== track) {
+      currentTrack?.pause();
+      currentTrack = track;
+    }
+    track.volume = musicVolume.valueAsNumber;
+    musicError.hidden = true;
+    updateMusicProgress();
+    track.play().catch(error => {
+      if (track !== currentTrack || error.name === 'AbortError') return;
+      musicError.textContent = `Не удалось воспроизвести «${title}».`;
+      musicError.hidden = false;
+    });
   });
+
+  for (const event of ['play', 'pause', 'ended']) {
+    track.addEventListener(event, () => {
+      const playing = !track.paused && !track.ended;
+      row.classList.toggle('is-playing', playing);
+      button.setAttribute('aria-label', `${playing ? 'Пауза' : 'Слушать'}: ${title}`);
+    });
+  }
+  for (const event of ['loadedmetadata', 'timeupdate', 'emptied']) {
+    track.addEventListener(event, () => {
+      if (track === currentTrack) updateMusicProgress();
+    });
+  }
 }
 
 const ageOutput = document.querySelector('#profile-age');
