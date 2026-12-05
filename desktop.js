@@ -82,6 +82,8 @@ for (const row of musicTracks.children) {
 
 const ageOutput = document.querySelector('#profile-age');
 const moscowOffset = 3 * 60 * 60 * 1000;
+const ageDecimalPlaces = 9;
+const ageScale = 10 ** ageDecimalPlaces;
 
 function updateAge() {
   const now = Date.now() + moscowOffset;
@@ -91,12 +93,12 @@ function updateAge() {
   const start = Date.UTC(ageYear, 2, 4);
   const end = Date.UTC(ageYear + 1, 2, 4);
   const age = ageYear - 2005 + (now - start) / (end - start);
-  const formatted = (Math.floor(age * 1_000_000) / 1_000_000).toFixed(6);
+  const formatted = (Math.floor(age * ageScale) / ageScale).toFixed(ageDecimalPlaces);
   if (ageOutput.textContent !== formatted) ageOutput.textContent = formatted;
 }
 
 updateAge();
-setInterval(updateAge, 1000);
+setInterval(updateAge, 32);
 
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
