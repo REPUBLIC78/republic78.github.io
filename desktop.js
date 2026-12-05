@@ -13,30 +13,54 @@ folder.append(...mediaTiles.slice(topTileCount));
 
 const videos = [...document.querySelectorAll('.video-tile video')];
 
-const trackLinks = [...document.querySelectorAll('.track-links a')];
-const musicFrame = document.querySelector('.music-player iframe');
-let trackIndex = 0;
-const trackCount = document.createElement('span');
-trackCount.className = 'track-count';
-document.querySelector('.track-links').append(trackCount);
+const musicTracks = document.querySelector('#music-tracks');
+const [previousTrack, nextTrack] = document.querySelectorAll('[data-track-step]');
+const tracks = [...musicTracks.querySelectorAll('audio')];
 
-function showTrack() {
-  const track = trackLinks[trackIndex];
-  for (const link of trackLinks) link.hidden = link !== track;
-  trackCount.textContent = `${trackIndex + 1} / ${trackLinks.length}`;
-  musicFrame.title = track.textContent;
-  const url = new URL(track.href);
-  url.pathname = '/iframe' + url.pathname;
-  if (musicFrame.src !== url.href) musicFrame.src = url.href;
+function updateTrackArrows() {
+  previousTrack.disabled = musicTracks.scrollLeft <= 1;
+  nextTrack.disabled = musicTracks.scrollLeft + musicTracks.clientWidth >= musicTracks.scrollWidth - 1;
 }
 
-for (const button of document.querySelectorAll('[data-track-step]')) {
+for (const button of [previousTrack, nextTrack]) {
   button.addEventListener('click', () => {
-    trackIndex = (trackIndex + Number(button.dataset.trackStep) + trackLinks.length) % trackLinks.length;
-    showTrack();
+    const [first, second] = musicTracks.children;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const direction = Number(button.dataset.trackStep);
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    musicTracks.scrollBy({ left: direction * step, behavior });
   });
 }
-showTrack();
+
+musicTracks.addEventListener('scroll', updateTrackArrows, { passive: true });
+new ResizeObserver(updateTrackArrows).observe(musicTracks);
+updateTrackArrows();
+
+for (const track of tracks) {
+  track.addEventListener('play', () => {
+    for (const other of tracks) {
+      if (other !== track && !other.paused) other.pause();
+    }
+  });
+}
+
+const ageOutput = document.querySelector('#profile-age');
+const moscowOffset = 3 * 60 * 60 * 1000;
+
+function updateAge() {
+  const now = Date.now() + moscowOffset;
+  const year = new Date(now).getUTCFullYear();
+  const birthday = Date.UTC(year, 2, 4);
+  const ageYear = now < birthday ? year - 1 : year;
+  const start = Date.UTC(ageYear, 2, 4);
+  const end = Date.UTC(ageYear + 1, 2, 4);
+  const age = ageYear - 2005 + (now - start) / (end - start);
+  const formatted = (Math.floor(age * 1_000_000) / 1_000_000).toFixed(6);
+  if (ageOutput.textContent !== formatted) ageOutput.textContent = formatted;
+}
+
+updateAge();
+setInterval(updateAge, 1000);
 
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;

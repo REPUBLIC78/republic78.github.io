@@ -26,8 +26,8 @@
       if (localStorage.getItem('republic78-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=github-calendar">
-  <script src="desktop.js?v=github-calendar" defer></script>
+  <link rel="stylesheet" href="style.css?v=music-shelf">
+  <script src="desktop.js?v=music-shelf" defer></script>
   <script src="github-activity.js" defer></script>
   <script src="activity.js?v=ru-profile" defer></script>
   <script src="webring.js" defer></script>
@@ -119,18 +119,17 @@
       <section class="profile" aria-label="Обо мне">
         <div>
           <h1>Привет, я Олег</h1>
-          <p class="profile-basics">Санкт-Петербург · 21 год · 187 см</p>
+          <p class="profile-basics">Санкт-Петербург · <span class="profile-age"><span id="profile-age">21</span> года</span> · 187 см</p>
           <dl class="profile-details">
-            <dt>Учёба</dt><dd>4-й курс ЛГУ им. А. С. Пушкина, прикладная информатика в экономике.</dd>
-            <dt>Интересы</dt><dd>Творчество, ИТ и экономика. Рисую, делаю сайты и учусь играть на электрогитаре.</dd>
-            <dt>Характер</dt><dd>ENFP · люблю придумывать, брать инициативу и выступать.</dd>
+            <dt><svg class="profile-icon" viewBox="0 0 24 24" role="img" aria-label="Учёба"><title>Учёба</title><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></svg></dt>
+            <dd>4-й курс ЛГУ им. А. С. Пушкина, прикладная информатика в экономике.</dd>
+            <dt><svg class="profile-icon" viewBox="0 0 24 24" role="img" aria-label="Интересы"><title>Интересы</title><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></dt>
+            <dd>Творчество, ИТ и экономика. Рисую, делаю сайты и учусь играть на электрогитаре.</dd>
+            <dt><svg class="profile-icon" viewBox="0 0 24 24" role="img" aria-label="Характер"><title>Характер</title><path d="M12 20 4.5 13A5 5 0 0 1 12 6.5 5 5 0 0 1 19.5 13L12 20Z"/></svg></dt>
+            <dd>ENFP · люблю придумывать, брать инициативу и выступать.</dd>
           </dl>
-          <p>В школе собирал ПК на заказ, а программированием увлёкся во время подготовки к ЕГЭ. В университете два года был старостой, потом вступил в студсовет. Из своих проектов особенно люблю Fescinans — приложение, где я связываю заметки, цели и идеи на одной карте.</p>
-          <details class="favorites">
-            <summary>Что смотрю и во что играю</summary>
-            <p>Тацуки Фудзимото · «Истекающий кровью» (1999) · «Сонни Бой», «Эксперименты Лэйн», «Оглянись».</p>
-            <p>На YouTube — Крипер2004, Влад Кунякин и Deadp47. Из игр — ENA: Dream BBQ, «Пакет молока» и Cyberpunk 2077.</p>
-          </details>
+          <p><time datetime="2026-12-06">06.12.2026</time> Чето про себя рассказать нужно да (yes), ну типа такой челик питерский (52), сайтики делаю бек фронт, рисую (нарисую вашего врага фуррсоной), играю на гитаре чуть-чуть (wendigo samatari), люблю творчество, самовыражение и таких людей (да-да), самое важное в человеке вайбец так скажем, я был лютейшим активистом начиная от студсовета заканчивая партией Новые люди (типа ЕР только НЛ), но перегорел и оттуда съебал (слава богу).</p>
+          <p>Рад знакомству, всегда открыт к любому диалогу, пиши ес че, я супер комфортик и постоянно стараюсь держать связь, у меня очень разнообразное окружение и куча друзей для того чтобы сделать какую то так называемую движуху</p>
           <details class="sketchbook">
             <summary>Мои рисунки</summary>
             <div class="art-grid">
@@ -140,23 +139,43 @@
             </div>
           </details>
         </div>
-        <section class="music-panel" aria-labelledby="music-title">
-          <h2 id="music-title">В наушниках</h2>
-          <p>Техно, эмбиент, мейдкор, данжен-синт и вокалоид.</p>
-          <p>Sewerslvt / Cynthoni, yulochka, Aphex Twin и Grausamkeit.</p>
-          <div class="music-player">
-            <button type="button" class="social-link" data-track-step="-1" aria-label="Предыдущий трек">←</button>
-            <iframe title="Cynthoni — Lexapro Doesn’t Work" loading="lazy" src="https://music.yandex.ru/iframe/album/38942429/track/144625760"></iframe>
-            <button type="button" class="social-link" data-track-step="1" aria-label="Следующий трек">→</button>
+        <section class="music-panel" aria-label="В наушниках">
+          <div class="music-header">
+            <div class="music-caption">
+              <svg class="profile-icon" viewBox="0 0 24 24" role="img" aria-label="В наушниках"><title>В наушниках</title><path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h3a2 2 0 0 1 2 2v5H5a2 2 0 0 1-2-2v-5Zm18 0h-3a2 2 0 0 0-2 2v5h3a2 2 0 0 0 2-2v-5Z"/></svg>
+              <p>Техно, эмбиент, мейдкор, данжен-синт и вокалоид.</p>
+            </div>
+            <div class="music-navigation">
+              <button type="button" class="social-link" data-track-step="-1" aria-controls="music-tracks" aria-label="Предыдущие треки">←</button>
+              <button type="button" class="social-link" data-track-step="1" aria-controls="music-tracks" aria-label="Следующие треки">→</button>
+            </div>
           </div>
-          <div class="track-links" aria-live="polite">
-                <a href="https://music.yandex.ru/album/38942429/track/144625760">Cynthoni — Lexapro Doesn’t Work</a>
-                <a href="https://music.yandex.ru/album/18372009/track/91950379">Sewerslvt — all the joy in life was gone once you left</a>
-                <a href="https://music.yandex.ru/album/30025691/track/123292731">yulochka — натюрморт серых улиц</a>
-                <a href="https://music.yandex.ru/album/3452941/track/28821555">Aphex Twin — Xtal</a>
-                <a href="https://music.yandex.ru/album/41597767/track/150289862">Grausamkeit — Krätze - Slowed (Best Part)</a>
-                <a href="https://music.yandex.ru/album/8001890/track/55058754">Yakui The Maid — In Affliction</a>
-                <a href="https://music.yandex.ru/album/41474195/track/150018947">Akui The Maid — outsider</a>
+          <div class="music-tracks" id="music-tracks" tabindex="0" role="group" aria-label="Список треков">
+            <article class="track-card">
+              <h3 id="music-lexapro">Lexapro Doesn’t Work</h3>
+              <p>Cynthoni / Sewerslvt</p>
+              <audio controls preload="none" aria-labelledby="music-lexapro" src="media/audio/lexapro-doesnt-work.mp3"></audio>
+            </article>
+            <article class="track-card">
+              <h3 id="music-all-the-joy">all the joy in life was gone once you left</h3>
+              <p>Sewerslvt</p>
+              <audio controls preload="none" aria-labelledby="music-all-the-joy" src="media/audio/all-the-joy.mp3"></audio>
+            </article>
+            <article class="track-card">
+              <h3 id="music-still-life">натюрморт серых улиц</h3>
+              <p>yulochka</p>
+              <audio controls preload="none" aria-labelledby="music-still-life" src="media/audio/natyurmort-serykh-ulic.mp3"></audio>
+            </article>
+            <article class="track-card">
+              <h3 id="music-xtal">Xtal</h3>
+              <p>Aphex Twin</p>
+              <audio controls preload="none" aria-labelledby="music-xtal" src="media/audio/xtal.mp3"></audio>
+            </article>
+            <article class="track-card">
+              <h3 id="music-kraetze">Krätze</h3>
+              <p>Grausamkeit</p>
+              <audio controls preload="none" aria-labelledby="music-kraetze" src="media/audio/kraetze.mp3"></audio>
+            </article>
           </div>
         </section>
         <div class="profile-stats">
