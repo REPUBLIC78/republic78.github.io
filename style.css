@@ -181,13 +181,7 @@ body {
 .track-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; font-size: .75rem; }
 .track-links a, .github-stats a { color: var(--accent); }
 .track-count { color: var(--muted); }
-.profile-stats { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
-.github-stats { padding: .65rem; border: 1px solid var(--line); background: var(--panel); font-size: .75rem; }
-.github-values { display: grid; grid-template-columns: auto auto; gap: .2rem .5rem; margin: 0 0 .55rem; }
-.github-values dd { margin: 0; }
-@media (max-width: 680px) {
-  .profile-stats { grid-template-columns: minmax(0, 1fr); }
-}
+.profile-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: .5rem; }
 
 .social {
   display: flex;
@@ -410,6 +404,41 @@ body {
 .activity-months { margin-top: .35rem; white-space: nowrap; }
 .activity-months span:last-child { grid-column-end: -1; justify-self: end; }
 .activity-date { margin: .25rem 0 0; }
+
+.github-stats .activity-months { margin: 0 0 .35rem; }
+.github-stats .activity-grid span { border-radius: 2px; }
+.github-total { color: var(--muted); font-size: .625rem; }
+.github-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .625rem;
+}
+.github-legend span { width: .55rem; aspect-ratio: 1; border-radius: 2px; }
+.github-legend[hidden] { display: none; }
+:root .github-stats :is(.activity-grid, .github-legend) [data-level="0"] { background: var(--github-empty); }
+:root .github-stats :is(.activity-grid, .github-legend) [data-level="1"] { background: var(--github-low); }
+:root .github-stats :is(.activity-grid, .github-legend) [data-level="2"] { background: var(--github-medium); }
+:root .github-stats :is(.activity-grid, .github-legend) [data-level="3"] { background: var(--github-high); }
+:root .github-stats :is(.activity-grid, .github-legend) [data-level="4"] { background: var(--github-peak); }
+.github-stats {
+  --activity-gap: 2px;
+  --github-empty: #e8ebee;
+  --github-low: #aceebb;
+  --github-medium: #4ac26b;
+  --github-high: #2da44e;
+  --github-peak: #116329;
+}
+:root[data-theme="dark"] .github-stats {
+  --github-empty: #453b50;
+  --github-low: #0e4429;
+  --github-medium: #1d7838;
+  --github-high: #2ea043;
+  --github-peak: #56d364;
+}
 
 .play {
   position: absolute;

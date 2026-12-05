@@ -38,18 +38,6 @@ for (const button of document.querySelectorAll('[data-track-step]')) {
 }
 showTrack();
 
-fetch('https://api.github.com/users/REPUBLIC78')
-  .then(response => response.ok ? response.json() : null)
-  .then(data => {
-    if (!data || !Number.isInteger(data.public_repos) || !Number.isInteger(data.followers)) return;
-    const stats = document.querySelector('.github-values');
-    for (const counter of stats.querySelectorAll('[data-github]')) {
-      counter.textContent = data[counter.dataset.github];
-    }
-    stats.hidden = false;
-  })
-  .catch(() => {});
-
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
 themeToggle.hidden = false;
