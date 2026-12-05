@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c0c0c0">
   <title>OnWine Republic78</title>
-  <meta name="description" content="The personal website of OnWine Republic78.">
+  <meta name="description" content="Личный сайт OnWine Republic78.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://republic78.ru/">
   <meta property="og:title" content="OnWine Republic78">
-  <meta property="og:description" content="The personal website of OnWine Republic78.">
+  <meta property="og:description" content="Личный сайт OnWine Republic78.">
   <meta property="og:image" content="https://republic78.ru/media/clip-08-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="640">
@@ -26,21 +26,20 @@
       if (localStorage.getItem('republic78-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=profile-notes">
-  <script src="desktop.js?v=profile-notes" defer></script>
-  <script src="activity.js" defer></script>
-  <script src="webring.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=ru-profile">
+  <script src="desktop.js?v=ru-profile" defer></script>
+  <script src="activity.js?v=ru-profile" defer></script>
 </head>
 <body>
   <main class="folder" aria-label="Media">
     <nav class="webring" aria-label="Webring">
-      <a class="social-link" href="https://webring.otomir23.me/republic78/prev" rel="prev">← Previous<span data-neighbor hidden></span></a>
+      <a class="social-link" href="https://webring.otomir23.me/republic78/prev" rel="prev">← Назад</a>
       <a class="social-link" href="https://webring.otomir23.me/">Webring</a>
-      <a class="social-link" href="https://webring.otomir23.me/republic78/next" rel="next">Next<span data-neighbor hidden></span> →</a>
+      <a class="social-link" href="https://webring.otomir23.me/republic78/next" rel="next">Дальше →</a>
     </nav>
     <div class="intro">
       <div class="intro-side">
-        <button id="gif-toggle" class="social-link" type="button" aria-pressed="false" hidden>Play GIFs</button>
+        <button id="gif-toggle" class="social-link" type="button" aria-pressed="false" hidden>Включить GIF</button>
         <div class="intro-media">
           <picture class="tile">
             <source media="(prefers-reduced-motion: reduce)" srcset="media/rainbow.webp">
@@ -51,9 +50,9 @@
             <img src="media/headphones.gif" alt="Character wearing headphones">
           </picture>
         </div>
-        <nav class="social" aria-label="Social links">
+        <nav class="social" aria-label="Соцсети">
           <div class="social-links">
-            <button type="button" class="orbit-preview" aria-label="Show another GIF" title="Show another GIF" disabled>
+            <button type="button" class="orbit-preview" aria-label="Другая гифка" title="Другая гифка" disabled>
               <picture>
                 <source media="(prefers-reduced-motion: reduce)" srcset="media/headphones.webp">
                 <img src="media/headphones.gif" alt="">
@@ -66,13 +65,13 @@
             <a class="social-link" style="--x: 73.51%; --y: 82.36%" href="https://t.me/neyrosyrniki"><span class="social-icon telegram" aria-hidden="true"></span><span>Neyrosyrniki</span></a>
             <a class="social-link" style="--x: 50%; --y: 90%" href="https://steamcommunity.com/profiles/76561198999477314/" aria-label="Steam" title="Steam"><span class="social-icon steam" aria-hidden="true"></span></a>
             <a class="social-link" style="--x: 26.49%; --y: 82.36%" href="https://vk.ru/neyrosyrniki"><span class="social-icon vk" aria-hidden="true"></span><span>Neyrosyrniki VK</span></a>
-            <button class="social-link" style="--x: 11.96%; --y: 62.36%" type="button" aria-label="Copy Discord username" title="Copy Discord username" id="copy-discord" data-username="republic78_38774"><span class="social-icon discord" aria-hidden="true"></span></button>
+            <button class="social-link" style="--x: 11.96%; --y: 62.36%" type="button" aria-label="Скопировать ник Discord" title="Скопировать ник Discord" id="copy-discord" data-username="republic78_38774"><span class="social-icon discord" aria-hidden="true"></span></button>
             <a class="social-link" style="--x: 11.96%; --y: 37.64%" href="https://ru.pinterest.com/onwine404/" aria-label="Pinterest" title="Pinterest"><span class="social-icon pinterest" aria-hidden="true"></span></a>
             <a class="social-link" style="--x: 26.49%; --y: 17.64%" href="https://github.com/REPUBLIC78" aria-label="GitHub" title="GitHub"><span class="social-icon github" aria-hidden="true"></span></a>
           </div>
           <div class="social-actions">
-            <button id="orbit-toggle" class="theme-toggle" type="button" hidden>Pause rotation</button>
-            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+            <button id="orbit-toggle" class="theme-toggle" type="button" hidden>Пауза</button>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" hidden>Тёмная тема</button>
           </div>
           <p class="copy-status" role="status" hidden></p>
         </nav>
@@ -115,45 +114,73 @@
           </a>
         </section>
       </div>
-      <section class="profile" aria-label="Profile">
+      <section class="profile" aria-label="Обо мне">
         <div>
-          <p class="profile-basics">Saint Petersburg · 21 years old · 187 cm</p>
+          <h1>Привет, я Олег</h1>
+          <p class="profile-basics">Санкт-Петербург · 21 год · 187 см</p>
           <dl class="profile-details">
-            <dt>Studies</dt>
-            <dd>Fourth-year student in Applied Informatics in Economics at Pushkin Leningrad State University.</dd>
-            <dt>Interests</dt>
-            <dd>Drawing, design, coding, and learning electric guitar.</dd>
-            <dt>Music</dt>
-            <dd>Breakcore, maidcore, Slava KPSS, and KSB Music.</dd>
-            <dt>Personality</dt>
-            <dd>ENFP · Initiator and public speaker.</dd>
+            <dt>Учёба</dt><dd>4-й курс ЛГУ им. А. С. Пушкина, прикладная информатика в экономике.</dd>
+            <dt>Интересы</dt><dd>Творчество, ИТ и экономика. Рисую, делаю сайты и учусь играть на электрогитаре.</dd>
+            <dt>Характер</dt><dd>ENFP · люблю придумывать, брать инициативу и выступать.</dd>
           </dl>
-          <p class="profile-note">F41.2 for a year.</p>
+          <p>В школе собирал ПК на заказ, а программированием увлёкся во время подготовки к ЕГЭ. В университете два года был старостой, потом вступил в студсовет. Из своих проектов особенно люблю Fescinans — приложение, где я связываю заметки, цели и идеи на одной карте.</p>
+          <details class="favorites">
+            <summary>Что смотрю и во что играю</summary>
+            <p>Тацуки Фудзимото · «Истекающий кровью» (1999) · «Сонни Бой», «Эксперименты Лэйн», «Оглянись».</p>
+            <p>На YouTube — Крипер2004, Влад Кунякин и Deadp47. Из игр — ENA: Dream BBQ, «Пакет молока» и Cyberpunk 2077.</p>
+          </details>
+          <details class="sketchbook">
+            <summary>Мои рисунки</summary>
+            <div class="art-grid">
+              <a href="media/art/drawing-1.png"><img src="media/art/drawing-1.png" alt="Персонаж в чепце с кусочками сыра" loading="lazy"></a>
+              <a href="media/art/drawing-2.png"><img src="media/art/drawing-2.png" alt="Персонаж с кошачьими ушами" loading="lazy"></a>
+              <a href="media/art/drawing-3.png"><img src="media/art/drawing-3.png" alt="Персонаж в коробке" loading="lazy"></a>
+            </div>
+          </details>
         </div>
-        <details class="profile-notes" open>
-          <summary><span class="notes-expand">Read more</span><span class="notes-collapse">Read less</span></summary>
-          <div class="notes-copy">
-            <p>Creation is subjective. Destruction is a form of creation. When we build a house, we inevitably destroy part of the natural world. When we eat, we rebuild our bodies. By arguing with others, we arrive at the truth. One day, a vehicle that burns fuel may carry a scientist who will invent an inexhaustible source of energy.</p>
-            <p>To put things in order is to break a whole into parts, categories, and definitions that make sense only to you. This is a skill we aren’t taught. It’s an ability inherent in living things.</p>
-            <p>A person born blind who gains sight won’t immediately be able to tell a sphere from a cube. Likewise, until they reach a certain age, children don’t see other people as sources of information, so they don’t ask questions.</p>
-            <p>Much of what makes us happy comes from having others witness our lives. Communication begins as a desire and only later becomes a need. But the beauty of self-awareness lies in setting ourselves alongside others, seeing where we differ, and comparing ourselves with them.</p>
-            <p>Even the most asocial people, who try to do away with the “witness,” still end up running into one. The most unsettling thing is that the witness can be anyone or anything, from your own ego to the cross around your neck or the chameleon in your terrarium.</p>
+        <section class="music-panel" aria-labelledby="music-title">
+          <h2 id="music-title">В наушниках</h2>
+          <p>Техно, эмбиент, мейдкор, данжен-синт и вокалоид.</p>
+          <p>Sewerslvt / Cynthoni, yulochka, Aphex Twin и Grausamkeit.</p>
+          <div class="music-player">
+            <button type="button" class="social-link" data-track-step="-1" aria-label="Предыдущий трек">←</button>
+            <iframe title="Cynthoni — Lexapro Doesn’t Work" loading="lazy" src="https://music.yandex.ru/iframe/album/38942429/track/144625760"></iframe>
+            <button type="button" class="social-link" data-track-step="1" aria-label="Следующий трек">→</button>
           </div>
-        </details>
-        <figure class="activity" aria-labelledby="token-title">
+          <div class="track-links" aria-live="polite">
+                <a href="https://music.yandex.ru/album/38942429/track/144625760">Cynthoni — Lexapro Doesn’t Work</a>
+                <a href="https://music.yandex.ru/album/18372009/track/91950379">Sewerslvt — all the joy in life was gone once you left</a>
+                <a href="https://music.yandex.ru/album/30025691/track/123292731">yulochka — натюрморт серых улиц</a>
+                <a href="https://music.yandex.ru/album/3452941/track/28821555">Aphex Twin — Xtal</a>
+                <a href="https://music.yandex.ru/album/41597767/track/150289862">Grausamkeit — Krätze - Slowed (Best Part)</a>
+                <a href="https://music.yandex.ru/album/8001890/track/55058754">Yakui The Maid — In Affliction</a>
+                <a href="https://music.yandex.ru/album/41474195/track/150018947">Akui The Maid — outsider</a>
+          </div>
+        </section>
+        <div class="profile-stats">
+          <figure class="activity" aria-labelledby="token-title">
           <figcaption class="activity-header">
-            <strong id="token-title">Token activity</strong>
+            <strong id="token-title">Токены Codex</strong>
             <div class="activity-modes" role="group" aria-label="Token activity view">
-              <button type="button" data-mode="daily" aria-pressed="true">By day</button>
-              <button type="button" data-mode="weekly" aria-pressed="false">By week</button>
-              <button type="button" data-mode="cumulative" aria-pressed="false">Cumulative</button>
+              <button type="button" data-mode="daily" aria-pressed="true">Дни</button>
+              <button type="button" data-mode="weekly" aria-pressed="false">Недели</button>
+              <button type="button" data-mode="cumulative" aria-pressed="false">Всего</button>
             </div>
           </figcaption>
           <div class="activity-grid" role="img"></div>
           <div class="activity-months" aria-hidden="true"></div>
-          <p class="activity-date">Local Codex usage through <time datetime="2026-12-01">Dec 1, 2026</time></p>
-          <script id="token-data" type="application/json">{"through":"2026-12-01","daily":{"2026-11-10":20114844,"2026-11-11":2785029,"2026-11-16":1405913,"2026-11-17":26165298,"2026-11-19":7118206,"2026-11-20":9088091,"2026-11-24":228580,"2026-11-25":18407316,"2026-11-26":135909238,"2026-11-27":60892881,"2026-11-28":10513109,"2026-11-29":75776979,"2026-11-30":95685667,"2026-12-01":14688719}}</script>
-        </figure>
+          <p class="activity-date">Данные Codex по <time datetime="2026-12-01">1 декабря 2026</time></p>
+          <script id="token-data" type="application/json">{"through":"2026-12-06","daily":{"2026-11-07":397683,"2026-11-08":146004556,"2026-11-09":81919240,"2026-11-10":30725125,"2026-11-11":14501822,"2026-11-12":56976291,"2026-11-13":13983204,"2026-11-14":39997902,"2026-11-15":22002652,"2026-11-16":10670697,"2026-11-17":26165298,"2026-11-19":7118206,"2026-11-20":9088091,"2026-11-24":228580,"2026-11-25":18407316,"2026-11-26":135909238,"2026-11-27":60892881,"2026-11-28":10513109,"2026-11-29":75776979,"2026-11-30":95685667,"2026-12-01":26689630,"2026-12-02":68343819,"2026-12-03":85974295,"2026-12-04":19925172,"2026-12-05":2967858,"2026-12-06":7240750}}</script>
+          </figure>
+          <section class="github-stats" aria-labelledby="github-stats-title">
+            <h2 id="github-stats-title">GitHub</h2>
+            <dl class="github-values" hidden>
+              <dt>Репозитории</dt><dd data-github="public_repos"></dd>
+              <dt>Подписчики</dt><dd data-github="followers"></dd>
+            </dl>
+            <a href="https://github.com/REPUBLIC78">@REPUBLIC78</a>
+          </section>
+        </div>
       </section>
     </div>
     <picture class="tile">

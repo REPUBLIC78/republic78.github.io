@@ -10,9 +10,12 @@ const firstDay = Date.UTC(year, 0, 1);
 const lastDay = Date.parse(through);
 const firstMonday = firstDay - ((new Date(firstDay).getUTCDay() + 6) % 7) * dayMs;
 const weekCount = Math.ceil((lastDay - firstMonday + dayMs) / (7 * dayMs));
-const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
-const numberFormat = new Intl.NumberFormat('en');
+const dateFormat = new Intl.DateTimeFormat('ru', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const monthFormat = new Intl.DateTimeFormat('ru', { month: 'short', timeZone: 'UTC' });
+const numberFormat = new Intl.NumberFormat('ru');
+const updated = activity.querySelector('time');
+updated.dateTime = through;
+updated.textContent = new Intl.DateTimeFormat('ru', { dateStyle: 'long', timeZone: 'UTC' }).format(lastDay);
 
 activity.style.setProperty('--week-count', weekCount);
 
@@ -60,7 +63,7 @@ function renderActivity(mode) {
     if (point) {
       const intensity = point.tokens ? Math.ceil(5 * Math.sqrt(point.tokens / peak)) : 0;
       cell.dataset.level = intensity;
-      cell.title = `${point.label}: ${numberFormat.format(point.tokens)} tokens`;
+      cell.title = `${point.label}: ${numberFormat.format(point.tokens)} токенов`;
     }
     fragment.append(cell);
   }
@@ -68,7 +71,7 @@ function renderActivity(mode) {
   chart.replaceChildren(fragment);
   chart.dataset.mode = mode;
   const view = modeButtons.find(button => button.dataset.mode === mode).textContent;
-  chart.setAttribute('aria-label', `${view}: ${numberFormat.format(runningTotal)} Codex tokens recorded through ${dateFormat.format(lastDay)}.`);
+  chart.setAttribute('aria-label', `${view}: ${numberFormat.format(runningTotal)} токенов Codex по ${dateFormat.format(lastDay)}.`);
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   }

@@ -13,13 +13,42 @@ folder.append(...mediaTiles.slice(topTileCount));
 
 const videos = [...document.querySelectorAll('.video-tile video')];
 
-const profileNotes = document.querySelector('.profile-notes');
-const narrowProfile = window.matchMedia('(max-width: 680px)');
-function updateNotesLayout() {
-  profileNotes.open = !narrowProfile.matches;
+const trackLinks = [...document.querySelectorAll('.track-links a')];
+const musicFrame = document.querySelector('.music-player iframe');
+let trackIndex = 0;
+const trackCount = document.createElement('span');
+trackCount.className = 'track-count';
+document.querySelector('.track-links').append(trackCount);
+
+function showTrack() {
+  const track = trackLinks[trackIndex];
+  for (const link of trackLinks) link.hidden = link !== track;
+  trackCount.textContent = `${trackIndex + 1} / ${trackLinks.length}`;
+  musicFrame.title = track.textContent;
+  const url = new URL(track.href);
+  url.pathname = '/iframe' + url.pathname;
+  if (musicFrame.src !== url.href) musicFrame.src = url.href;
 }
-narrowProfile.addEventListener('change', updateNotesLayout);
-updateNotesLayout();
+
+for (const button of document.querySelectorAll('[data-track-step]')) {
+  button.addEventListener('click', () => {
+    trackIndex = (trackIndex + Number(button.dataset.trackStep) + trackLinks.length) % trackLinks.length;
+    showTrack();
+  });
+}
+showTrack();
+
+fetch('https://api.github.com/users/REPUBLIC78')
+  .then(response => response.ok ? response.json() : null)
+  .then(data => {
+    if (!data || !Number.isInteger(data.public_repos) || !Number.isInteger(data.followers)) return;
+    const stats = document.querySelector('.github-values');
+    for (const counter of stats.querySelectorAll('[data-github]')) {
+      counter.textContent = data[counter.dataset.github];
+    }
+    stats.hidden = false;
+  })
+  .catch(() => {});
 
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
@@ -42,9 +71,9 @@ discordButton.addEventListener('click', async () => {
   copyStatus.hidden = false;
   try {
     await navigator.clipboard.writeText(discordUsername);
-    copyStatus.textContent = 'Discord username copied.';
+    copyStatus.textContent = 'Ник Discord скопирован.';
   } catch {
-    copyStatus.textContent = `Copy manually: ${discordUsername}`;
+    copyStatus.textContent = `Скопируй ник вручную: ${discordUsername}`;
   }
 });
 
@@ -93,7 +122,7 @@ function updateRotation() {
   clearInterval(orbitTimer);
   const canRotate = (!reducedMotion.matches || playGifs) && galleryGifs.length > 1;
   orbitToggle.hidden = !canRotate;
-  orbitToggle.textContent = rotationPaused ? 'Resume rotation' : 'Pause rotation';
+  orbitToggle.textContent = rotationPaused ? 'Продолжить' : 'Пауза';
   if (canRotate && !rotationPaused && !document.hidden) {
     orbitTimer = setInterval(showAnotherGif, 6000);
   }
