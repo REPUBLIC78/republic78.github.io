@@ -134,14 +134,12 @@ const stillImages = document.querySelectorAll('picture source[media="(prefers-re
 const orbit = document.querySelector('.orbit-preview');
 const orbitStill = orbit.querySelector('source');
 const orbitGif = orbit.querySelector('img');
-const orbitToggle = document.querySelector('#orbit-toggle');
 const galleryGifs = [...document.querySelectorAll('picture.tile')].map(picture => ({
   gif: picture.querySelector('img').getAttribute('src'),
   still: picture.querySelector('source').getAttribute('srcset')
 }));
 let playGifs = false;
 let orbitIndex = -1;
-let rotationPaused = false;
 let orbitTimer;
 
 try {
@@ -171,9 +169,7 @@ function showAnotherGif() {
 function updateRotation() {
   clearInterval(orbitTimer);
   const canRotate = (!reducedMotion.matches || playGifs) && galleryGifs.length > 1;
-  orbitToggle.hidden = !canRotate;
-  orbitToggle.textContent = rotationPaused ? 'Продолжить' : 'Пауза';
-  if (canRotate && !rotationPaused && !document.hidden) {
+  if (canRotate && !document.hidden) {
     orbitTimer = setInterval(showAnotherGif, 6000);
   }
 }
@@ -181,10 +177,6 @@ function updateRotation() {
 orbit.disabled = galleryGifs.length < 2;
 orbit.addEventListener('click', () => {
   showAnotherGif();
-  updateRotation();
-});
-orbitToggle.addEventListener('click', () => {
-  rotationPaused = !rotationPaused;
   updateRotation();
 });
 document.addEventListener('visibilitychange', updateRotation);
